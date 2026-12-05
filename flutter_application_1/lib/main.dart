@@ -11,38 +11,52 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Test 1',
-      theme: ThemeData(
-
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
       home: const MyHomePage(title: 'Test page 1'),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
+class FirstPage extends StatelessWidget {
+  const FirstPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold( // Каркас экрана
+      appBar: AppBar(title: const Text('Первая страница')),
+      body: Center( 
+        child: ElevatedButton(
+          child: const Text('Перейти на Вторую страницу'),
+          onPressed: () {
+            // Функция навигации: "толкаем" новую страницу в стек
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const SecondPage()),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
 
+class SecondPage extends StatelessWidget{
+  const SecondPage({super.key})
+
+  @override
+  Widget build(BuildContext context){
     return Scaffold(
-      
+      appBar:AppBar(titleL const Text('Вторая страница')),
+      body: Center(
+        child:ElevatedButton(
+          child: const Text('Перейти на первую страницу'),
+          onPressed:(){
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const FirstPage()),
+            );
+          },
+        ),
+      ),
     );
   }
 }
