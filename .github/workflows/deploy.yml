@@ -63,7 +63,7 @@ jobs:
       # (чтобы они не потерялись и были доступны по ссылкам)
       - name: Copy HTML files to build
         run: |
-          cp ./flutter_application_1/index.html ./flutter_application_1/build/web/ || true
+          cp ./flutter_application_1/test.html ./flutter_application_1/build/web/ || true
           cp ./flutter_application_1/profile.html ./flutter_application_1/build/web/ || true
 
       - name: Setup Pages
