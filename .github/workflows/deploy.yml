@@ -36,7 +36,7 @@ jobs:
         with:
           name: app-release-apk
           path: flutter_application_1/build/app/outputs/flutter-apk/app-release.apk
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -45,14 +45,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      # 1. Собираем Flutter Web
+      - name: Build Flutter Web
+        working-directory: ./flutter_application_1
+        # ВАЖНО: --base-href должен совпадать с названием вашего репозитория!
+        run: flutter build web --release --base-href /MobileDevelop/
+
+      # 2. Копируем ваши HTML файлы внутрь собранного приложения
+      # (чтобы они не потерялись и были доступны по ссылкам)
+      - name: Copy HTML files to build
+        run: |
+          cp ./flutter_application_1/test.html ./flutter_application_1/build/web/ || true
+          cp ./flutter_application_1/profile.html ./flutter_application_1/build/web/ || true
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # 3. Загружаем СКОМПИЛИРОВАННУЮ папку build/web
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Указываем папку, где лежат ваши test.html и profile.html
-          path: './flutter_application_1'
+          path: './flutter_application_1/build/web'
 
       - name: Deploy to GitHub Pages
         id: deployment
