@@ -49,7 +49,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
-          
+
       - name: Ensure Web platform
         working-directory: ./flutter_application_1
         run: flutter create --platforms=web .
@@ -57,14 +57,13 @@ jobs:
       # 1. Собираем Flutter Web
       - name: Build Flutter Web
         working-directory: ./flutter_application_1
-        # ВАЖНО: --base-href должен совпадать с названием вашего репозитория!
         run: flutter build web --release --base-href /MobileDevelop/
 
       # 2. Копируем ваши HTML файлы внутрь собранного приложения
       # (чтобы они не потерялись и были доступны по ссылкам)
       - name: Copy HTML files to build
         run: |
-          cp ./flutter_application_1/test.html ./flutter_application_1/build/web/ || true
+          cp ./flutter_application_1/index.html ./flutter_application_1/build/web/ || true
           cp ./flutter_application_1/profile.html ./flutter_application_1/build/web/ || true
 
       - name: Setup Pages
