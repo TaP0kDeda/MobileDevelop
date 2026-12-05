@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Test 1',
-      home: const MyHomePage(title: 'Test page 1'),
+      home: const FirstPage(),
     );
   }
 }
@@ -40,12 +40,12 @@ class FirstPage extends StatelessWidget {
 }
 
 class SecondPage extends StatelessWidget{
-  const SecondPage({super.key})
+  const SecondPage({super.key});
 
   @override
   Widget build(BuildContext context){
     return Scaffold(
-      appBar:AppBar(titleL const Text('Вторая страница')),
+      appBar:AppBar(title: const Text('Вторая страница')),
       body: Center(
         child:ElevatedButton(
           child: const Text('Перейти на первую страницу'),
