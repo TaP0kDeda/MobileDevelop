@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,9 +44,13 @@ class AuthPage extends StatefulWidget {
 class _AuthPageState extends State<AuthPage> {
   String _status = 'Выберите способ входа';
 
-  Future<void> _signIn(AuthProvider provider) async {
+    Future<void> _signIn(AuthProvider provider) async {
     try {
-      final credential = await FirebaseAuth.instance.signInWithPopup(provider);
+      // На вебе открываем всплывающее окно, на Android — системный браузер
+      final UserCredential credential = kIsWeb
+          ? await FirebaseAuth.instance.signInWithPopup(provider)
+          : await FirebaseAuth.instance.signInWithProvider(provider);
+
       final name = credential.user?.displayName ??
           credential.user?.email ??
           'Пользователь';
@@ -56,6 +61,7 @@ class _AuthPageState extends State<AuthPage> {
         MaterialPageRoute(builder: (_) => SecondPage(userName: name)),
       );
     } catch (e) {
+      if (!mounted) return;
       setState(() => _status = 'Ошибка входа: $e');
     }
   }
