@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "434702467927",
+    "project_id": "mobiledevelop-f8533",
+    "storage_bucket": "mobiledevelop-f8533.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:434702467927:android:cca6a6c72471f8838f3412",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "434702467927-oa0bbiatdlf0v5ks31hqvs0ln6kh24p5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCG8A66HHw5Blkm0039hpSL67LN6ml9Fs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "434702467927-oa0bbiatdlf0v5ks31hqvs0ln6kh24p5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
