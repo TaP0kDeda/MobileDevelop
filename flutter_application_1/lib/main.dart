@@ -1,6 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Конфигурация Firebase, переписанная на синтаксис Dart
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      apiKey: 'AIzaSyCuXnIoOj7eVAIvAYq4uXjqTdlVWYpPfoY',
+      authDomain: 'mobiledevelop-f8533.firebaseapp.com',
+      projectId: 'mobiledevelop-f8533',
+      storageBucket: 'mobiledevelop-f8533.firebasestorage.app',
+      messagingSenderId: '434702467927',
+      appId: '1:434702467927:web:2137c4638b74fb058f3412',
+      measurementId: 'G-TFCN6K2R4S',
+    ),
+  );
+
   runApp(const MyApp());
 }
 
@@ -9,52 +26,91 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Test 1',
-      home: const FirstPage(),
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: AuthPage(),
     );
   }
 }
 
-class FirstPage extends StatelessWidget {
-  const FirstPage({super.key});
+class AuthPage extends StatefulWidget {
+  const AuthPage({super.key});
+
+  @override
+  State<AuthPage> createState() => _AuthPageState();
+}
+
+class _AuthPageState extends State<AuthPage> {
+  String _status = 'Выберите способ входа';
+
+  Future<void> _signIn(AuthProvider provider) async {
+    try {
+      final credential = await FirebaseAuth.instance.signInWithPopup(provider);
+      final name = credential.user?.displayName ??
+          credential.user?.email ??
+          'Пользователь';
+
+      if (!mounted) return;
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => SecondPage(userName: name)),
+      );
+    } catch (e) {
+      setState(() => _status = 'Ошибка входа: $e');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold( // Каркас экрана
-      appBar: AppBar(title: const Text('Первая страница')),
-      body: Center( 
-        child: ElevatedButton(
-          child: const Text('Перейти на Вторую страницу'),
-          onPressed: () {
-            // Функция навигации: "толкаем" новую страницу в стек
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const SecondPage()),
-            );
-          },
+    return Scaffold(
+      appBar: AppBar(title: const Text('Страница входа')),
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(_status, textAlign: TextAlign.center),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: () => _signIn(GoogleAuthProvider()),
+                child: const Text('Войти через Google'),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: () => _signIn(GithubAuthProvider()),
+                child: const Text('Войти через GitHub'),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class SecondPage extends StatelessWidget{
-  const SecondPage({super.key});
+class SecondPage extends StatelessWidget {
+  final String userName;
+  const SecondPage({super.key, required this.userName});
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar:AppBar(title: const Text('Вторая страница')),
+      appBar: AppBar(title: const Text('Аккаунт')),
       body: Center(
-        child:ElevatedButton(
-          child: const Text('Перейти на первую страницу'),
-          onPressed:(){
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => const FirstPage()),
-            );
-          },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Вы вошли как: $userName', style: const TextStyle(fontSize: 18)),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () async {
+                await FirebaseAuth.instance.signOut();
+                if (context.mounted) Navigator.pop(context);
+              },
+              child: const Text('Выйти'),
+            ),
+          ],
         ),
       ),
     );
