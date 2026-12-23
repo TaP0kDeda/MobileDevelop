@@ -2,4 +2,4 @@
 
 | Collection | Documents |
 |---|---|
-| users | 0.0 |
+| users | 1 |
